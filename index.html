@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="B&H Ventures brings events, websites, branding, marketing and AI-assisted business solutions together.">
+<meta name="theme-color" content="#081321">
+<title>B&amp;H Ventures | Events, Digital &amp; Creative Services</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="#" aria-label="B&H Ventures home"><img src="mark.png" alt="" width="40" height="40"><span>B&amp;H <b>VENTURES</b></span></a>
+<button class="menu" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
+<nav id="navigation" aria-label="Primary"><a href="#services">Services</a><a href="#process">Our approach</a><a href="#faq">FAQ</a><a href="#enquiry" class="nav-cta">Start a project</a></nav>
+</div></header>
+<main id="main">
+<section class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy"><p class="eyebrow">Bint-e-Hasrat Ventures</p><h1>Creating experiences.<br>Building presence.<br><em>Enabling growth.</em></h1><p class="lead">Bring your events, website, brand and technology projects together with one flexible business partner.</p><div class="actions"><a class="button primary" href="#enquiry">Start a project</a><a class="button secondary" href="#services">Explore services</a></div></div>
+<div class="stage" aria-hidden="true">
+<div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+<div class="tilt"><div class="medallion"><div class="rim"></div><div class="face"><div class="face-inner"><span>B<em>&amp;</em>H</span><i></i><small>VENTURES</small></div></div></div></div>
+<span class="coordinate top-left">EVENTS</span><span class="coordinate top-right">DIGITAL</span><span class="coordinate bottom-left">BRAND</span><span class="coordinate bottom-right">AI</span>
+</div>
+</div>
+</section>
+<section class="services section" id="services"><div class="wrap">
+<div class="section-intro"><div><p class="eyebrow">Services</p><h2>What can we help<br>you build?</h2></div><p>Choose a standalone service or combine disciplines for a coordinated launch, campaign or business initiative.</p></div>
+<div class="service-grid">
+<article class="service"><span class="symbol" aria-hidden="true">✦</span><h3>Events &amp; Experiences</h3><p>Corporate events, product launches, conferences, promotional events and brand activations.</p><a href="#enquiry" data-service="Events &amp; Experiences">Plan an event</a></article>
+<article class="service"><span class="symbol" aria-hidden="true">▧</span><h3>Digital Solutions</h3><p>Professional websites, digital platforms, QR-based experiences and practical AI-assisted workflows.</p><a href="#enquiry" data-service="Digital Solutions">Build a digital solution</a></article>
+<article class="service"><span class="symbol" aria-hidden="true">◈</span><h3>Branding &amp; Creative</h3><p>Brand identities, business cards, packaging, promotional materials and graphic design.</p><a href="#enquiry" data-service="Branding &amp; Creative">Develop your brand</a></article>
+<article class="service wide"><span class="symbol" aria-hidden="true">◉</span><h3>Marketing &amp; Promotion</h3><p>Social media content, digital campaigns, brand promotion and customer engagement.</p><a href="#enquiry" data-service="Marketing &amp; Promotion">Plan a campaign</a></article>
+<article class="service wide"><span class="symbol" aria-hidden="true">⧉</span><h3>Business Solutions</h3><p>Company profiles, presentations, proposals and support with adopting digital tools.</p><a href="#enquiry" data-service="Business Solutions">Discuss business support</a></article>
+</div>
+</div></section>
+<section class="section approach" id="process"><div class="wrap">
+<p class="eyebrow">Our approach</p><h2>From idea to delivery</h2>
+<div class="steps"><article><h3>Define the goal</h3><p>Tell us about your audience, what you need and when you need it.</p></article><article><h3>Agree on the scope</h3><p>Set the deliverables, timeline and service fee around your project.</p></article><article><h3>Build and deliver</h3><p>Review the work at agreed milestones and receive the final deliverables.</p></article></div>
+</div></section>
+<section class="section faq" id="faq"><div class="wrap split"><div><p class="eyebrow">FAQ</p><h2>Before you start</h2></div><div>
+<details><summary>Can I book just one service?</summary><p>Yes. You can request one service or describe a project that combines several.</p></details>
+<details><summary>How is pricing determined?</summary><p>B&amp;H Ventures charges service fees based on the agreed scope, deliverables and timeline.</p></details>
+<details><summary>Can you combine a launch, website and campaign?</summary><p>Yes. Select “Multiple services” and describe what you need for the launch and the follow-up campaign.</p></details>
+<details><summary>What happens when I prepare a brief?</summary><p>The site creates a summary on your device. You can copy or download it and share it with B&amp;H Ventures through a contact channel you already use.</p></details>
+</div></div></section>
+<section class="section enquiry" id="enquiry"><div class="wrap split"><div><p class="eyebrow">Project enquiries</p><h2>Tell us what you have in mind.</h2><p>Put your requirements into one brief you can share with B&amp;H Ventures. The form keeps your details on this page until you choose to copy or download them.</p></div>
+<div><form id="brief-form">
+<div class="fields"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label><label>Work email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
+<div class="fields"><label>Organisation <span>(optional)</span><input name="company" autocomplete="organization" maxlength="120"></label><label>Service<select name="service" required><option value="">Select a service</option><option>Events &amp; Experiences</option><option>Digital Solutions</option><option>Branding &amp; Creative</option><option>Marketing &amp; Promotion</option><option>Business Solutions</option><option>Multiple services</option></select></label></div>
+<label>Project details<textarea name="details" rows="4" maxlength="2500" required placeholder="Describe your goal, deliverables and timeline."></textarea></label>
+<button class="button primary" type="submit">Prepare project brief</button>
+</form>
+<div id="result" hidden><label for="brief">Your project brief</label><textarea id="brief" readonly rows="8"></textarea><div class="actions"><button class="button primary" id="copy" type="button">Copy brief</button><button class="button secondary" id="download" type="button">Download brief</button></div></div><p id="feedback" role="status"></p>
+</div></div></section>
+</main>
+<footer><div class="wrap footer"><a class="brand" href="#"><img src="mark.png" alt="" width="40" height="40"><span>B&amp;H <b>VENTURES</b></span></a><p>Bint-e-Hasrat Ventures</p><a href="#main">Back to top</a></div></footer>
+</body></html>
