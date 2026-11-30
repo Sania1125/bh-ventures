@@ -44,7 +44,7 @@ button:disabled { cursor: progress; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2 { font: 400 var(--size)/.94 var(--display); letter-spacing: -.025em; text-wrap: balance; }
-h1 { --size: clamp(3rem, 6.65vw, 7.125rem); }
+h1 { --size: clamp(2.8rem, 5.5vw, 6rem); }
 h2 { --size: clamp(2.8rem, 5.8vw, 5.75rem); }
 h3 { font-size: clamp(1.12rem, 2vw, 1.4rem); line-height: 1.24; }
 .shell { width: min(1380px, calc(100% - clamp(2rem, 9vw, 11rem))); margin-inline: auto; }
@@ -147,7 +147,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
   .header nav a { padding-block: .55rem; }
 }
 @media (max-width: 380px) {
-  h1 { --size: clamp(2.65rem, 12vw, 3rem); }
+  h1 { --size: clamp(2.55rem, 11vw, 2.9rem); }
   .fields, .steps { grid-template-columns: 1fr; }
   .fields { gap: 0; }
   .industry-grid article { padding: .85rem; }
