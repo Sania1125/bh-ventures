@@ -1,101 +1,162 @@
-const menu = document.querySelector('.menu');
-const navigation = document.querySelector('#navigation');
+const root = document.documentElement;
+const theme = document.querySelector(".theme");
+const menu = document.querySelector(".menu");
+const nav = document.querySelector("#navigation");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
-function setMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  navigation.classList.toggle('open', open);
+function setTheme(value) {
+  root.dataset.theme = value;
+  theme.textContent = value === "dark" ? "Light mode" : "Dark mode";
+  themeColor.content = value === "dark" ? "#111d1b" : "#f6f0e5";
 }
 
-menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
-navigation.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenu(false);
+try {
+  setTheme(localStorage.getItem("bh-theme") === "light" ? "light" : "dark");
+} catch {
+  setTheme("dark");
+}
+theme.hidden = false;
+theme.addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(next);
+  try {
+    localStorage.setItem("bh-theme", next);
+  } catch {
+    // Theme switching still works in browsers that block storage.
+  }
 });
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+
+function setMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  nav.classList.toggle("open", open);
+}
+menu.hidden = false;
+root.classList.add("has-js");
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+nav.addEventListener("click", event => {
+  if (event.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
     setMenu(false);
     menu.focus();
   }
 });
 
-const stage = document.querySelector('.stage');
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-stage.addEventListener('pointermove', event => {
-  if (motion.matches || event.pointerType !== 'mouse') return;
-  const bounds = stage.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-  stage.style.setProperty('--x', `${-y * 22}deg`);
-  stage.style.setProperty('--y', `${x * 26}deg`);
-});
-stage.addEventListener('pointerleave', () => {
-  stage.style.removeProperty('--x');
-  stage.style.removeProperty('--y');
-});
-
-const form = document.querySelector('#brief-form');
-const result = document.querySelector('#result');
-const brief = document.querySelector('#brief');
-const feedback = document.querySelector('#feedback');
-const serviceField = form.elements.namedItem('service');
-
-function clearBrief() {
-  result.hidden = true;
-  brief.value = '';
-  feedback.textContent = '';
+// Animate elements when they first enter the viewport. Content stays visible if JS fails.
+if ("IntersectionObserver" in window && !motion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("arrived");
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.16 });
+  document.querySelectorAll("[data-reveal]").forEach(element => observer.observe(element));
 }
 
-for (const link of document.querySelectorAll('[data-service]')) {
-  link.addEventListener('click', () => {
-    serviceField.value = link.dataset.service;
-    clearBrief();
+const form = document.querySelector("#contact-form");
+const result = document.querySelector("#result");
+const brief = document.querySelector("#brief");
+const submit = document.querySelector("#send");
+const status = document.querySelector("#status");
+const service = form.elements.namedItem("service");
+const note = document.querySelector("#form-note");
+const emailLink = document.querySelector("#email-link");
+const contact = window.BH_CONTACT ?? {};
+let endpoint;
+
+try {
+  const url = new URL(contact.endpoint);
+  if (url.protocol === "https:" && !url.username && !url.password) endpoint = url.href;
+} catch {
+  // With no provider configured, the form produces a downloadable brief.
+}
+
+if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email ?? "")) {
+  emailLink.href = "mailto:" + contact.email;
+  emailLink.textContent = contact.email;
+  emailLink.hidden = false;
+}
+if (endpoint) {
+  submit.textContent = "Request my consultation";
+  note.textContent = "We’ll use your details to respond to this enquiry.";
+}
+form.hidden = false;
+
+for (const link of document.querySelectorAll("[data-service]")) {
+  link.addEventListener("click", () => {
+    if (submit.disabled) return;
+    service.value = link.dataset.service;
+    clearResult();
   });
 }
-form.addEventListener('input', clearBrief);
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const data = new FormData(form);
-  for (const name of ['name', 'details']) {
-    if (data.get(name).trim()) continue;
-    const field = form.elements.namedItem(name);
-    field.setCustomValidity('Please enter a value here.');
-    field.reportValidity();
-    field.addEventListener('input', () => field.setCustomValidity(''), { once: true });
-    return;
-  }
-  const company = data.get('company').trim();
+
+function clearResult() {
+  result.hidden = true;
+  brief.value = "";
+  status.textContent = "";
+}
+form.addEventListener("input", clearResult);
+
+function showBrief(data, message) {
   brief.value = [
-    'B&H Ventures — Project enquiry',
-    `Name: ${data.get('name').trim()}`,
-    `Email: ${data.get('email').trim()}`,
-    ...(company ? [`Organisation: ${company}`] : []),
-    `Service: ${data.get('service')}`,
-    '',
-    'Project details',
-    data.get('details').trim()
-  ].join('\n');
+    "B&H Ventures consultation brief",
+    "Name: " + data.get("name"),
+    "Work email: " + data.get("email"),
+    ...(data.get("business") ? ["Business: " + data.get("business")] : []),
+    "Service: " + data.get("service"),
+    "",
+    data.get("message")
+  ].join("\n");
   result.hidden = false;
   brief.focus();
-  feedback.textContent = 'Your brief is ready to copy or download.';
-});
+  status.textContent = message;
+}
 
-document.querySelector('#copy').addEventListener('click', async () => {
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  clearResult();
+  const data = new FormData(form);
+  for (const [key, value] of data) data.set(key, value.trim());
+  for (const key of ["name", "message"]) {
+    if (data.get(key)) continue;
+    const field = form.elements.namedItem(key);
+    field.setCustomValidity("Enter a value before continuing.");
+    field.reportValidity();
+    field.addEventListener("input", () => field.setCustomValidity(""), { once: true });
+    return;
+  }
+  if (!endpoint) {
+    showBrief(data, "Your brief is ready. Download it to share separately.");
+    return;
+  }
+
+  const controls = Array.from(form.elements);
+  controls.forEach(control => { control.disabled = true; });
+  form.setAttribute("aria-busy", "true");
+  status.textContent = "Sending your enquiry…";
   try {
-    await navigator.clipboard.writeText(brief.value);
-    feedback.textContent = 'Brief copied.';
+    const response = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" }, signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error("Form provider rejected the request.");
+    form.reset();
+    status.textContent = "Your consultation request was sent.";
   } catch {
-    brief.focus();
-    brief.select();
-    feedback.textContent = 'Your brief is selected. Use your device’s Copy command.';
+    showBrief(data, "Delivery could not be confirmed. You can download your brief.");
+  } finally {
+    form.removeAttribute("aria-busy");
+    controls.forEach(control => { control.disabled = false; });
   }
 });
-document.querySelector('#download').addEventListener('click', () => {
-  const url = URL.createObjectURL(new Blob([brief.value], { type: 'text/plain;charset=utf-8' }));
-  const link = document.createElement('a');
+
+document.querySelector("#download").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([brief.value], { type: "text/plain;charset=utf-8" }));
+  const link = document.createElement("a");
   link.href = url;
-  link.download = 'BH-Ventures-Project-Brief.txt';
+  link.download = "BH-Ventures-Consultation-Brief.txt";
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  feedback.textContent = 'Your brief download has started.';
 });
