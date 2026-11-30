@@ -44,3 +44,15 @@ directory as the site root and retain relative paths. For a new domain, update
 the canonical URL, social metadata and structured data in index.html. After
 publishing, test the share preview, enquiry delivery, navigation and themes.
 Run Lighthouse on the final public URL in both mobile and desktop modes.
+
+## Competition walkthrough
+
+The judging additions are available on the homepage. The dispatch demo uses
+sample deliveries and records local actions only. The case study compares an
+explicit six-action manual reference workflow with a two-action task in the
+demo. It does not estimate time savings or report client results.
+
+The project-fit tool recommends a starter scope based on two selections and
+can carry it into the consultation form. The design walkthrough is a
+60-second, silent MP4 made from screenshots of the working site. The page
+provides an equivalent text transcript and before/after mobile examples.

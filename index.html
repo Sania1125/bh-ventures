@@ -37,7 +37,7 @@
   <div class="shell header-inner">
     <a class="wordmark" href="#top" aria-label="B&H Ventures home"><span aria-hidden="true">B<i>&amp;</i>H</span> Ventures</a>
     <nav id="navigation" aria-label="Main navigation">
-      <a href="#problems">Solutions</a><a href="#industries">Industries</a><a href="#work">Work</a><a href="#process">Process</a>
+      <a href="#problems">Solutions</a><a href="#industries">Industries</a><a href="#work">Work</a><a href="#judges">Design walkthrough</a>
     </nav>
     <div class="header-actions">
       <button class="theme" type="button" hidden>Light mode</button>
@@ -107,8 +107,54 @@
       </article>
       <article class="project" data-reveal>
         <img src="assets/logistics.webp" width="800" height="445" loading="lazy" decoding="async" alt="Concept screen for a dispatch dashboard showing deliveries and their statuses">
-        <div class="project-copy"><p class="label">Logistics · Concept project</p><h3>One view of every delivery</h3><p>A small dispatcher needs to see which deliveries are on track and which need attention. The concept puts route status, delays and follow-ups in one view.</p><p><strong>What we would measure</strong> Time spent chasing updates and time to resolve delays.</p></div>
+        <div class="project-copy"><p class="label">Logistics · Concept project</p><h3>One view of every delivery</h3><p>A small dispatcher needs to see which deliveries are on track and which need attention. The concept puts route status, delays and follow-ups in one view.</p><p><strong>What we would measure</strong> Time spent chasing updates and time to resolve delays.</p><a class="inline-link" href="#dispatch">Try the dispatch demo</a></div>
       </article>
+    </div>
+  </section>
+  <section class="stripe" id="dispatch">
+    <div class="shell section">
+      <div class="split">
+        <div><p class="kicker">Interactive dispatch demo</p><h2>Find the delay. Take action.</h2></div>
+        <div><p class="section-copy">Try the logistics concept using sample deliveries. Find the route that needs attention and mark it for follow-up. Your changes affect this demo only.</p><a class="inline-link" href="#dispatch-study">Read the measured workflow comparison</a></div>
+      </div>
+      <div class="dispatch-board" hidden>
+        <div class="dispatch-toolbar">
+          <div><h3>Delivery queue</h3><p>Find route RT-208 and mark it for follow-up.</p></div>
+          <button type="button" class="pill" id="dispatch-reset">Reset demo</button>
+        </div>
+        <div class="dispatch-filters" role="group" aria-label="Filter deliveries">
+          <button type="button" class="pill" data-filter="all" aria-pressed="true">All deliveries</button>
+          <button type="button" class="pill" data-filter="attention" aria-pressed="false">Needs attention</button>
+          <button type="button" class="pill" data-filter="followup" aria-pressed="false">Follow-up queued</button>
+        </div>
+        <ul class="delivery-list">
+          <li data-route="transit"><div><strong>RT-204</strong><p>Central route · Homewares drop-off</p></div><span class="route-state">In transit</span></li>
+          <li data-route="attention" id="delayed-route"><div><strong>RT-208</strong><p>East route · Delivery window missed</p></div><span class="route-state" id="delayed-state">Needs attention</span><button type="button" class="pill primary" id="queue-followup">Queue follow-up</button></li>
+          <li data-route="delivered"><div><strong>RT-211</strong><p>South route · Stock delivery</p></div><span class="route-state">Delivered</span></li>
+        </ul>
+        <p id="dispatch-empty" hidden>No deliveries match this filter.</p>
+        <p class="demo-status" id="dispatch-status" role="status" tabindex="-1"></p>
+      </div>
+      <noscript><p>Enable JavaScript to try the interactive sample.</p></noscript>
+      <article class="study" id="dispatch-study">
+        <div><p class="kicker">Measured case study · Simulated workflow</p><h3>How many actions does one follow-up take?</h3><p>We counted the actions in two defined paths for the same task. The manual path is a reference scenario. The dashboard path is reproducible in the demo above.</p></div>
+        <dl class="study-metrics"><div><dt>Manual reference</dt><dd>6 actions</dd></div><div><dt>Dashboard path</dt><dd>2 actions</dd></div><div><dt>Actions eliminated</dt><dd>4</dd></div></dl>
+        <details><summary>See what we counted</summary><div class="study-method"><div><h4>Manual reference</h4><ol><li>Open the route spreadsheet.</li><li>Filter for delayed routes.</li><li>Open the dispatcher’s message thread.</li><li>Find the latest update for RT-208.</li><li>Open the follow-up sheet.</li><li>Log RT-208 for follow-up.</li></ol></div><div><h4>Dashboard path</h4><ol><li>Select Needs attention.</li><li>Queue follow-up for RT-208.</li></ol><p>The count describes the demo task. It makes no claim about client outcomes or time saved.</p></div></div></details>
+      </article>
+    </div>
+  </section>
+  <section class="shell section split" id="project-fit">
+    <div><p class="kicker">Project-fit tool</p><h2>Find a sensible first project.</h2><p class="section-copy">Choose your industry and what is getting in the way. Get a starter scope to take into a free consultation.</p></div>
+    <div>
+      <form id="fit-form" hidden>
+        <div class="fields">
+          <label>Industry<select name="industry" required><option value="">Choose your industry</option><option>Retail</option><option>Healthcare</option><option>Education</option><option>Restaurants</option><option>Real estate</option><option>Logistics</option><option>Manufacturing</option><option>Other</option></select></label>
+          <label>Main bottleneck<select name="problem" required><option value="">Choose a bottleneck</option><option value="discovery">Customers struggle to find us</option><option value="enquiries">Enquiries fall through the cracks</option><option value="manual">We repeat too much manual work</option><option value="sales">We want to sell online</option></select></label>
+        </div>
+        <button class="pill primary" type="submit">Show my starter scope</button>
+      </form>
+      <div class="fit-result" id="fit-result" hidden><p class="label">Suggested first project</p><h3 id="fit-title" tabindex="-1"></h3><p id="fit-description"></p><p><strong>First measure</strong> <span id="fit-measure"></span></p><a class="pill primary" id="use-scope" href="#contact">Use this in my consultation</a></div>
+      <noscript><p>Enable JavaScript to use the project-fit tool.</p></noscript>
     </div>
   </section>
   <section class="stripe" id="process">
@@ -136,6 +182,31 @@
       <details><summary>How do you price a project?</summary><p>We quote a service fee after agreeing on the scope. If the project needs paid hosting or software, we identify those costs separately.</p></details>
       <details><summary>Can you improve something we already use?</summary><p>Yes. Tell us what works today and where users or staff get stuck. We can focus on the steps that need improvement.</p></details>
       <details><summary>What if I need a website and automation?</summary><p>We can scope them together, for example by sending enquiries from your site into the system your team already uses.</p></details>
+    </div>
+  </section>
+  <section class="shell section" id="judges">
+    <p class="kicker">Design walkthrough</p><h2>A website built to show the work.</h2>
+    <p class="section-copy">See how the redesign takes visitors from a business problem to a working example and a consultation brief.</p>
+    <div class="judge-grid">
+      <div class="walkthrough">
+        <video controls playsinline preload="none" width="960" height="540" poster="assets/walkthrough-poster.webp" aria-label="One-minute B&H Ventures design walkthrough">
+          <source src="assets/judge-walkthrough.mp4" type="video/mp4">
+          <p><a href="assets/judge-walkthrough.mp4">Download the design walkthrough</a>.</p>
+        </video>
+        <details><summary>Read the video transcript</summary>
+          <ol class="transcript"><li><strong>00:00–00:10</strong> B&amp;H Ventures builds digital solutions for growing businesses. The headline names the problem space and the hero offers two next steps.</li><li><strong>00:10–00:20</strong> Visitors pick a problem they recognize, from poor visibility to repetitive admin and missed enquiries.</li><li><strong>00:20–00:30</strong> In the dispatch demo, filter for delayed routes and queue follow-up on RT-208 using sample data.</li><li><strong>00:30–00:40</strong> The comparison shows two dashboard actions and six actions in the defined manual reference path.</li><li><strong>00:40–00:50</strong> The project-fit tool suggests a starter scope. Visitors can transfer it into the consultation brief.</li><li><strong>00:50–01:00</strong> The mobile layout keeps the message, menu and main action clear. A consultation brief can be downloaded and shared.</li></ol>
+        </details>
+      </div>
+      <div class="design-notes">
+        <h3>Design decisions</h3>
+        <p><strong>Readability.</strong> Instrument Serif sets the headline rhythm. DM Sans makes navigation, comparisons and form text easy to scan.</p>
+        <p><strong>Motion.</strong> Small reveals and hover cues support the flow. Reduced-motion settings turn off the animation.</p>
+        <p><strong>Mobile.</strong> The main action is visible early, and the content reflows into a single column where space is limited.</p>
+        <div class="compare-shots">
+          <figure><img src="assets/mobile-before.webp" width="250" height="500" loading="lazy" decoding="async" alt="Original mobile homepage with a navy background, gold medallion and brand-led headline"><figcaption>Original mobile hero</figcaption></figure>
+          <figure><img src="assets/mobile-after.webp" width="250" height="500" loading="lazy" decoding="async" alt="Redesigned mobile homepage with a pine background, a problem-led headline and the consultation button"><figcaption>Redesigned mobile hero</figcaption></figure>
+        </div>
+      </div>
     </div>
   </section>
   <section class="contact" id="contact">
