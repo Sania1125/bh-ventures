@@ -19,13 +19,15 @@
 <link rel="icon" href="assets/favicon.png" sizes="96x96">
 <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assistant.css">
 <script src="config.js" defer></script>
 <script src="app.js" defer></script>
+<script src="assistant.js" defer></script>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@graph":[
-    {"@type":"Organization","@id":"https://sania1125.github.io/bh-ventures/#organization","name":"B&H Ventures","alternateName":"Bint-e-Hasrat Ventures","url":"https://sania1125.github.io/bh-ventures/","logo":"https://sania1125.github.io/bh-ventures/assets/favicon.png"},
+    {"@type":"Organization","@id":"https://sania1125.github.io/bh-ventures/#organization","name":"B&H Ventures","alternateName":"Bint-e-Hasrat Ventures","url":"https://sania1125.github.io/bh-ventures/","logo":"https://sania1125.github.io/bh-ventures/assets/favicon.png","telephone":"+923009898048","email":"bhventures81@gmail.com"},
     {"@type":"Service","name":"Digital solutions for growing businesses","url":"https://sania1125.github.io/bh-ventures/#services","serviceType":["Website development","E-commerce development","Web applications","Workflow automation","Digital marketing","AI-assisted solutions"],"provider":{"@id":"https://sania1125.github.io/bh-ventures/#organization"}}
   ]
 }
@@ -211,7 +213,7 @@
   </section>
   <section class="contact" id="contact">
     <div class="shell section split">
-      <div><p class="kicker">Free consultation</p><h2>Tell us what could work better.</h2><p class="section-copy">Share the problem, what you’ve tried and what you’d like to improve. A short outline is enough to start.</p><a id="email-link" hidden></a></div>
+      <div><p class="kicker">Free consultation</p><h2>Tell us what could work better.</h2><p class="section-copy">Share the problem, what you’ve tried and what you’d like to improve. A short outline is enough to start.</p><div class="bh-contact-links"><a href="tel:+923009898048">03009898048</a><a id="email-link" href="mailto:bhventures81@gmail.com">bhventures81@gmail.com</a></div></div>
       <div>
         <form id="contact-form" hidden>
           <div class="fields"><label>Name<input name="name" required maxlength="100" autocomplete="name"></label><label>Work email<input name="email" type="email" required maxlength="254" autocomplete="email"></label></div>
@@ -228,5 +230,26 @@
   </section>
 </main>
 <footer><div class="shell footer-inner"><a class="wordmark" href="#top"><span aria-hidden="true">B<i>&amp;</i>H</span> Ventures</a><p>Bint-e-Hasrat Ventures · Digital solutions for growing businesses</p><a href="#top">Back to top</a></div></footer>
+
+<button class="bh-chat-launch" id="bh-chat-launch" type="button" aria-controls="bh-chat" aria-expanded="false" hidden>
+  <span class="bh-orbit" aria-hidden="true"><span class="bh-orbit-ring"></span><span class="bh-orbit-face"></span></span>
+  <span>Ask B&amp;H</span>
+</button>
+<section class="bh-chat" id="bh-chat" aria-labelledby="bh-chat-title" hidden>
+  <div class="bh-chat-header"><h2 id="bh-chat-title">B&amp;H Assistant</h2><button type="button" id="bh-chat-close" aria-label="Close chat">×</button></div>
+  <div class="bh-chat-log" id="bh-chat-log" role="log" aria-label="Chat messages">
+    <p class="bh-chat-message">Hi! Ask me about our services, sample projects, pricing or booking a free consultation.</p>
+  </div>
+  <div class="bh-chat-prompts" aria-label="Suggested questions">
+    <button type="button">What do you offer?</button>
+    <button type="button">How much does it cost?</button>
+    <button type="button">How can I contact you?</button>
+  </div>
+  <form class="bh-chat-form" id="bh-chat-form">
+    <label class="bh-chat-label" for="bh-chat-input">Your question</label>
+    <input id="bh-chat-input" maxlength="400" placeholder="Ask about B&amp;H Ventures…" required>
+    <button type="submit">Send</button>
+  </form>
+</section>
 </body>
 </html>
